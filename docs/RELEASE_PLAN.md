@@ -74,7 +74,8 @@ exact Supported evidence.
 3. Freeze the `0.1.0` candidate, run its exact-commit pentest, remediate and
    retest any changed candidate, record PASS, and run the versioned readiness
    gate: final local checks, push, then green GitHub CI on the exact tag
-   candidate. The baseline report currently records `NOT RUN`.
+   candidate. Consult the [baseline report](../security/pentest/v0.1.0.md)
+   for the assessed scope and outstanding checks.
 4. Admit `0.2.0` from the closed baseline. Verify its prerequisite evidence,
    freeze its base, paths, source owners and executable registrations, and
    change Phase A and package status together. Admit `0.3.0` only after

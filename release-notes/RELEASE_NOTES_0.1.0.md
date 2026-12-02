@@ -51,6 +51,8 @@ baseline. This is not a production release.
 
 - Threat-model delta: initial trust boundaries and non-goals established.
 - Attack-surface delta: source repository and CI only; no networked runtime.
+- The Rust foundation SAST reported no vulnerabilities. A test now pins all
+  five existing error-category codes and rejects aliases; no runtime API changed.
 - Pentest report: `security/pentest/v0.1.0.md`
 
 ## Verification

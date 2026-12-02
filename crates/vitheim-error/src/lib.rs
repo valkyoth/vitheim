@@ -36,16 +36,20 @@ mod tests {
     use super::ErrorCategory;
 
     #[test]
-    fn codes_are_stable_and_namespaced() {
-        let categories = [
-            ErrorCategory::InvalidInput,
-            ErrorCategory::ResourceLimit,
-            ErrorCategory::PolicyDenied,
-            ErrorCategory::InvalidState,
-            ErrorCategory::Unsupported,
+    fn codes_are_exact_and_unique() {
+        let cases = [
+            (ErrorCategory::InvalidInput, "VITHEIM_INVALID_INPUT"),
+            (ErrorCategory::ResourceLimit, "VITHEIM_RESOURCE_LIMIT"),
+            (ErrorCategory::PolicyDenied, "VITHEIM_POLICY_DENIED"),
+            (ErrorCategory::InvalidState, "VITHEIM_INVALID_STATE"),
+            (ErrorCategory::Unsupported, "VITHEIM_UNSUPPORTED"),
         ];
-        for category in categories {
-            assert!(category.code().starts_with("VITHEIM_"));
+        for (index, &(category, expected)) in cases.iter().enumerate() {
+            let code = category.code();
+            assert_eq!(code, expected, "{category:?}");
+            for &(previous, _) in &cases[..index] {
+                assert_ne!(code, previous.code(), "{category:?} aliases {previous:?}");
+            }
         }
     }
 }

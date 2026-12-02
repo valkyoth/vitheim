@@ -6,7 +6,8 @@ domain crates.
 
 ## `0.1.0` — Repository And Security Baseline
 
-Status: implementation reopened by security review; pentest not run.
+Status: implementation reopened; the foundation SAST is recorded, but the
+full baseline release assessment has not passed.
 
 Progress (2026-12-02): the tooling refresh moved the workspace to Rust
 1.100.1. All nine CI target triples compiled locally. The baseline now has
