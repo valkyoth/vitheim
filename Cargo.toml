@@ -12,10 +12,9 @@ default-members = ["crates/vitheim"]
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.97.1"
+rust-version = "1.100.1"
 license = "EUPL-1.2"
 repository = "https://github.com/valkyoth/vitheim"
-homepage = "https://github.com/valkyoth/vitheim"
 
 [workspace.dependencies]
 vitheim-budget = { path = "crates/vitheim-budget", version = "=0.1.0" }

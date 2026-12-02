@@ -29,15 +29,15 @@ jobs:
 
       - name: Install pinned verification tools
         run: |
-          cargo install --locked cargo-deny --version 0.20.2
-          cargo install --locked cargo-audit --version 0.22.2
-          cargo install --locked cargo-sbom --version 0.10.0
-
-      - name: Generate SBOM
-        run: scripts/generate-sbom.sh --write
+          . ./scripts/tool_versions.sh
+          cargo install --locked cargo-deny --version "=${cargo_deny_version}"
+          cargo install --locked cargo-audit --version "=${cargo_audit_version}"
+          cargo install --locked cargo-sbom --version "=${cargo_sbom_version}"
 
       - name: Validate release evidence
-        run: scripts/validate-release-readiness.sh "${{ inputs.version }}"
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: scripts/validate-release-readiness.sh "$RELEASE_VERSION"
 
       - name: Assert crate publication remains disabled
         run: scripts/check_workspace_policy.sh

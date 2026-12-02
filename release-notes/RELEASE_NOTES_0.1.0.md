@@ -10,7 +10,8 @@ baseline. This is not a production release.
 
 ## Changes
 
-- Pinned Rust 1.97.1 with Rust 2024 edition and resolver 3.
+- Updated the build to Rust 1.100.1 (edition 2024, resolver 3), cargo-deny
+  0.22.2 and cargo-audit 0.23.0. Removed redundant Cargo homepage metadata.
 - Added private `no_std` foundation crates and a private facade.
 - Added repository policy, CI, documentation, release, and pentest gates.
 - Planned 425 exact release stops across 424 pre-production minors

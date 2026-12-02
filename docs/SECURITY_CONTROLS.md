@@ -52,7 +52,7 @@
 
 ## Repository Baseline
 
-- Rust `1.97.1`, edition 2024, resolver 3, warnings denied.
+- Rust `1.100.1`, edition 2024, resolver 3, warnings denied.
 - Unsafe Rust forbidden workspace-wide.
 - Panics, unwraps, expects, unreachable paths, TODOs, and debug macros denied
   by Clippy in production code.

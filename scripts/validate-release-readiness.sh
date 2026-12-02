@@ -19,6 +19,7 @@ grep -Fxq 'Status: PASS' "$report"
 grep -Fxq "Version: ${version#v}" "$report"
 grep -Eq '^Reviewed commit: [0-9a-f]{40}$' "$report"
 
+scripts/check_latest_tools.sh
 scripts/checks.sh
 scripts/generate-sbom.sh --check
 

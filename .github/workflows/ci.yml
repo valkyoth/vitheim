@@ -1,6 +1,8 @@
 name: Rust CI
 
 on:
+  schedule:
+    - cron: "15 6 * * 1"
   push:
     branches:
       - main
@@ -31,17 +33,20 @@ jobs:
 
       - name: Install pinned security tools
         run: |
-          cargo install --locked cargo-deny --version 0.20.2
-          cargo install --locked cargo-audit --version 0.22.2
-          cargo install --locked cargo-sbom --version 0.10.0
+          . ./scripts/tool_versions.sh
+          cargo install --locked cargo-deny --version "=${cargo_deny_version}"
+          cargo install --locked cargo-audit --version "=${cargo_audit_version}"
+          cargo install --locked cargo-sbom --version "=${cargo_sbom_version}"
+
+      - name: Verify weekly upstream freshness
+        if: github.event_name == 'schedule'
+        run: scripts/check_latest_tools.sh
 
       - name: Run local check gate
         run: scripts/checks.sh
 
-      - name: Generate and validate SBOM
-        run: |
-          scripts/generate-sbom.sh --write
-          scripts/generate-sbom.sh --check
+      - name: Validate committed SBOM
+        run: scripts/generate-sbom.sh --check
 
   host-tests:
     name: Host tests (${{ matrix.os }})

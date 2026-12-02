@@ -8,6 +8,12 @@ domain crates.
 
 Status: implementation reopened by security review; pentest not run.
 
+Progress (2026-12-02): the tooling refresh moved the workspace to Rust
+1.100.1. All nine CI target triples compiled locally. The baseline now has
+weekly and release-time freshness checks and compares the committed SPDX
+document with fresh workspace metadata. Candidate-bound pentest evidence and
+verification of closed work packages across releases remain open.
+
 Setup: refresh the Rust and tooling baseline first under the
 [toolchain policy](../TOOLCHAIN_POLICY.md). Check the official stable channel,
 verification-tool releases and Actions revisions at execution time. Update

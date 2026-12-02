@@ -10,6 +10,7 @@ cargo clippy --workspace --all-targets --all-features --locked -- \
 cargo doc --workspace --all-features --no-deps --locked
 
 scripts/check_workspace_policy.sh
+sh scripts/test_toolchain_baseline.sh
 scripts/check_doc_links.sh
 scripts/check_implementation_plan.sh
 cargo deny check

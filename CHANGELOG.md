@@ -8,6 +8,9 @@ All notable Vitheim changes are documented here. The format follows
 
 ### Changed
 
+- Started the `0.1.0` baseline refresh with Rust 1.100.1, cargo-deny 0.22.2
+  and cargo-audit 0.23.0. Weekly CI and release readiness check upstream
+  versions. CI compares the committed SPDX document with a fresh workspace SBOM.
 - Revised the release order to refresh tools and close reopened `0.1.0`
   before `0.2.0` admission. Phase A now specifies candidate-bound readiness,
   historical evidence checks and a two-release acceptance fixture.

@@ -1,8 +1,11 @@
 # Toolchain Policy
 
 Vitheim tracks the latest stable Rust release, including stable patch releases.
-The repository currently pins Rust `1.97.1` because the official patch fixes a
-compiler miscompilation in `1.97.0`.
+The 2026-12-02 refresh verified Rust `1.100.1` against the stable distribution
+channel and the [Rust release announcement](https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/).
+Cargo warned about redundant homepage metadata, so manifests now use the
+repository URL alone. CI installs the exact verification-tool versions from
+`scripts/tool_versions.sh`.
 
 ## Update Procedure
 
@@ -22,12 +25,10 @@ Normal CI remains reproducible and does not make live freshness queries.
 Release gates must fail closed if the networked freshness check is stale or
 unavailable; a release waits rather than guessing.
 
-The first task at reopened `0.1.0` is to apply this refresh. As part of
-that baseline, make the versioned readiness entry point run the freshness
-check against the candidate pins and record the time, upstream versions and
-resolved revisions in its release evidence. Test the entry point with a newer
-upstream release and an unavailable source. Verify historical releases with
-the toolchain recorded for their candidate.
+The weekly CI schedule and versioned readiness gate invoke the live check.
+It uses curl, jq and git to compare stable Rust, registry versions and the
+latest Checkout release and commit with the pins. Retain its dated output
+with the candidate evidence. Historical releases use their recorded toolchain.
 
 ## Cargo Crates
 

@@ -46,7 +46,7 @@ but not implemented. Production support is a separate evidence state.
 
 | Capability | Status | Current scope |
 | --- | --- | --- |
-| Auditable Rust workspace | 🟢 | Rust 1.97.1, Rust 2024, strict lints, CI, security and release policy |
+| Auditable Rust workspace | 🟢 | Rust 1.100.1, Rust 2024, strict lints, CI, security and release policy |
 | Dependency-free `no_std` foundation | 🟢 | Opaque ID storage, injected time, stable error categories, and explicit limits |
 | Multi-platform core | 🟢 | CI check targets for Linux, Windows, FreeBSD, NetBSD, macOS, Android, and iOS |
 | Command/event kernel | 🔴 | Planned for `0.7.0` through `0.11.0` |
