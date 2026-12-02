@@ -73,7 +73,8 @@ exact Supported evidence.
    work-package scope contract and review-input provenance requirements.
 3. Freeze the `0.1.0` candidate, run its exact-commit pentest, remediate and
    retest any changed candidate, record PASS, and run the versioned readiness
-   gate before tagging. The baseline report currently records `NOT RUN`.
+   gate: final local checks, push, then green GitHub CI on the exact tag
+   candidate. The baseline report currently records `NOT RUN`.
 4. Admit `0.2.0` from the closed baseline. Verify its prerequisite evidence,
    freeze its base, paths, source owners and executable registrations, and
    change Phase A and package status together. Admit `0.3.0` only after
@@ -181,7 +182,11 @@ vX.Y.Z implementation stop reached. Run pentest for this exact commit.
 
 Do not tag. Fix findings, rerun all gates, obtain a permanent `Status: PASS`
 report for the exact reviewed commit, and run the readiness gate. Critical or
-high findings always block release. Every planned minor release implements one
+high findings always block release. Follow the [release handoff](../security/pentest/README.md)
+for every version: review the maintainer's `PENTEST.md`, report the disposition,
+and verify the final candidate locally. Record and resolve failed GitHub CI
+in the versioned report, commit and repeat. Tag only the exact green SHA.
+Every planned minor release implements one
 pre-declared bounded slice. A corrective patch preserves that minor's authority
 and support envelope; independent scope receives a new minor release. Neither
 may absorb unrelated work or widen an earlier contract implicitly.

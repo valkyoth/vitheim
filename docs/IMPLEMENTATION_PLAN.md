@@ -1282,7 +1282,9 @@ compensation/recovery-capacity behavior.
 At each implementation stop: record the exact evidence state and support scope;
 do not tag, publish, or begin the next milestone.
 Pentest the exact commit, fix every blocking finding, rerun all gates, obtain a
-permanent `Status: PASS` report, and run the versioned readiness gate. Every
+permanent `Status: PASS` report, and run the [versioned readiness gate](../security/pentest/README.md).
+This includes final local checks and green GitHub push CI on the exact commit
+to tag. A CI issue reopens the report and requires a new candidate. Every
 planned `0.N.0` release contains one pre-declared focused implementation,
 decision, adapter, or certification slice. Patch versions are created only for
 corrective maintenance after a minor implementation commit, preserve that

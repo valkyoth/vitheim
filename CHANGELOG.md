@@ -8,6 +8,10 @@ All notable Vitheim changes are documented here. The format follows
 
 ### Changed
 
+- Every version now goes through private pentest intake, a permanent finding
+  disposition, final local checks and green GitHub CI on the exact SHA to tag.
+  CI fixes and retests stay in the versioned report across candidate commits.
+
 - Started the `0.1.0` baseline refresh with Rust 1.100.1, cargo-deny 0.22.2
   and cargo-audit 0.23.0. Weekly CI and release readiness check upstream
   versions. CI compares the committed SPDX document with a fresh workspace SBOM.

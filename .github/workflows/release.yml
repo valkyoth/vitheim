@@ -9,13 +9,16 @@ on:
         type: string
 
 permissions:
+  actions: read
+  checks: read
   contents: read
+  statuses: read
 
 jobs:
   metadata:
     name: Validate release evidence without publishing
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 110
 
     steps:
       - name: Checkout repository
@@ -37,6 +40,7 @@ jobs:
       - name: Validate release evidence
         env:
           RELEASE_VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
         run: scripts/validate-release-readiness.sh "$RELEASE_VERSION"
 
       - name: Assert crate publication remains disabled

@@ -42,7 +42,12 @@ must not add an advanced CodeQL workflow while default setup is active. See
 Every release requires a threat-model delta, changed-code review, passing test
 and policy gates, an SBOM, and a version-matched pentest report with
 `Status: PASS`. The report must name the exact reviewed commit. A tag may be
-created only after `scripts/validate-release-readiness.sh vX.Y.Z` passes.
+created only after the [release handoff](security/pentest/README.md):
+triage the maintainer's private `PENTEST.md`, record fixes or explicitly report
+that none are needed, run the final local checks, then wait for green GitHub
+push CI on the exact tag candidate. Record CI issues in the versioned report
+and repeat on a new commit. Use `scripts/validate-release-readiness.sh vX.Y.Z --tag`
+to create the local tag; the GitHub metadata workflow remains read-only.
 
 Known findings must be remediated or documented with a time-bounded acceptance
 owned by a named risk owner. Critical or high findings block release.

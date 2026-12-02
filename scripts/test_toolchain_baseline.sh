@@ -23,9 +23,14 @@ expect_failure() {
 
 # Drive freshness failures through the same command invoked by release CI.
 version=0.1.0
-printf 'Status: PASS\nVersion: %s\nReviewed commit: %s\n' \
-    "$version" "$(git rev-parse HEAD)" > "security/pentest/v$version.md"
+printf '*\n' >>.git/info/exclude
 touch "release-notes/RELEASE_NOTES_$version.md"
+git add -f "release-notes/RELEASE_NOTES_$version.md"
+git -c user.name=fixture -c user.email=fixture@example.invalid commit -qm notes
+printf 'Status: PASS\nVersion: %s\nReviewed commit: %s\nReview outcome: No fixes required\nReviewer: Fixture\nReview date: 2026-01-01\n' \
+    "$version" "$(git rev-parse HEAD)" > "security/pentest/v$version.md"
+git add -f "security/pentest/v$version.md"
+git -c user.name=fixture -c user.email=fixture@example.invalid commit -qm report
 cat >bin/curl <<'SH'
 #!/usr/bin/env sh
 set -eu

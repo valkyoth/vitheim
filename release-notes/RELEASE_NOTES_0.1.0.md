@@ -14,6 +14,8 @@ baseline. This is not a production release.
   0.22.2 and cargo-audit 0.23.0. Removed redundant Cargo homepage metadata.
 - Added private `no_std` foundation crates and a private facade.
 - Added repository policy, CI, documentation, release, and pentest gates.
+- Bound tag readiness to the reviewed parent, its report-only child, final
+  local checks and green GitHub push CI; CI failures reopen the pentest report.
 - Planned 425 exact release stops across 424 pre-production minors
   (`0.1.0–0.424.0`) and the `1.0.0` production release.
 - Added focused roadmap stops for executable state-machine models, early policy
@@ -55,7 +57,8 @@ baseline. This is not a production release.
 
 - `scripts/checks.sh`
 - `scripts/generate-sbom.sh --check`
-- `scripts/release_0_1_gate.sh` after the pentest report passes
+- `scripts/release_0_1_gate.sh --local` after the pentest report passes;
+  after push, `scripts/release_0_1_gate.sh --tag` waits and tags only on green.
 
 ## Compatibility And Migration
 

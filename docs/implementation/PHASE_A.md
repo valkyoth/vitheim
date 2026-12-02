@@ -11,8 +11,10 @@ Status: implementation reopened by security review; pentest not run.
 Progress (2026-12-02): the tooling refresh moved the workspace to Rust
 1.100.1. All nine CI target triples compiled locally. The baseline now has
 weekly and release-time freshness checks and compares the committed SPDX
-document with fresh workspace metadata. Candidate-bound pentest evidence and
-verification of closed work packages across releases remain open.
+document with fresh workspace metadata. The gate now binds the pentest report
+to its reviewed parent and the tag to green GitHub push CI on the report
+commit. The actual baseline pentest and historical work-package closure
+verification remain open.
 
 Setup: refresh the Rust and tooling baseline first under the
 [toolchain policy](../TOOLCHAIN_POLICY.md). Check the official stable channel,

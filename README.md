@@ -129,6 +129,7 @@ and licensing decision. See [Publication Policy](docs/PUBLICATION_POLICY.md).
 - [Threat Model](docs/THREAT_MODEL.md)
 - [Supply-Chain Security](docs/SUPPLY_CHAIN_SECURITY.md)
 - [Toolchain Policy](docs/TOOLCHAIN_POLICY.md)
+- [Pentest handoff and release gate](security/pentest/README.md)
 - [Initial Idea And Discussion](docs/INITIAL_IDEA.md)
 
 ## License

@@ -110,7 +110,8 @@ separate:
    `security/test-evidence/0.2.0/` for the exact candidate.
 4. At `awaiting pentest`, freeze the implementation candidate for assessment.
    Move to `ready to tag` only after its scoped pentest passes, blocking
-   findings close and the readiness gate verifies the candidate. Verify the
+   findings close and the [readiness gate](../security/pentest/README.md)
+   verifies final local checks and green GitHub CI on that candidate. Verify the
    resulting tagged closure again when admitting the next package.
 
 The closure requires only the exact workspace version/lock/toolchain,
