@@ -3102,6 +3102,9 @@ Status: planned.
 Setup: inventory external API/ABI consumers, compatibility duration, SDK scope,
 registry ownership, signing/provenance, licensing, and recovery obligations.
 Goal: decide whether any SDK is stable and publishable at `1.0.0`.
+Use the `0.366.0` certification record. An API-only result selects no public
+SDK. A future SDK publication decision requires separate SDK implementation
+and compatibility evidence and the approvals in the publication policy.
 Deliverables: API support policy and one of: no public SDK, private SDK, or a
 separately scoped MIT OR Apache-2.0 SDK allowlist with release controls.
 Verification: mass-assignment/auth/version tests and registry takeover/token/

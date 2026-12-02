@@ -11,7 +11,11 @@ is not a serial support requirement: unselected stops remain explicitly
 Specified/deferred/Conditional/Unsupported and cannot broaden this candidate.
 Any skipped old stop requires a future successor version before implementation;
 it is never backfilled into this release.
-The candidate's exact closure is `SelectedProfileManifestV1` generation 2.
+Use generation 3 of `SelectedProfileManifestV1` or its reviewed successor.
+Reconcile the candidate evidence against every row selected for the production
+claim and its prerequisites, including independent product surfaces. Verify
+the closed `0.424.0` evidence and complete the final row with the unchanged
+RC's own assessment under the [qualification rules](../SELECTED_PROFILE_MANIFEST.md).
 Every selected row names an implemented executable owner and immutable evidence;
 every capability dependency is selected and passing; optional code remains
 outward-only;

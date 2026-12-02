@@ -8,8 +8,13 @@ domain crates.
 
 Status: implementation reopened by security review; pentest not run.
 
-Setup: initialize EUPL-1.2 workspace policy, Rust/tool pins, private manifests,
-CI, CodeQL-default guidance, threat model, SBOM, and release evidence layout.
+Setup: refresh the Rust and tooling baseline first under the
+[toolchain policy](../TOOLCHAIN_POLICY.md). Check the official stable channel,
+verification-tool releases and Actions revisions at execution time. Update
+workspace and CI pins, lockfile, tool checks and docs together. Resolve new
+compiler or Cargo diagnostics and run the host and supported-target matrix.
+Preserve the EUPL-1.2 workspace policy, private manifests, CodeQL-default
+configuration, threat model, SBOM and release evidence layout.
 
 Goal: make Vitheim buildable, auditable, portable, and fail closed against
 third-party Cargo sources or crate publication.
@@ -28,7 +33,7 @@ Deliverables:
 - An evidence-status manifest using the normative `Specified`, `Implementing`,
   `Implemented`, `Conditional`, `Supported`, and `Unsupported` vocabulary,
   with executable-owner and immutable-evidence references for every claim.
-- `SelectedProfileManifestV1` generation 2 with one row for each of the 425
+- `SelectedProfileManifestV1` generation 3 with one row for each of the 425
   exact stops, its selection state, independently retained declared-minimum
   dependencies, effective capability dependencies, dependency-review state,
   one-or-more delivery checkpoints, required claims, executable-owner state,
@@ -43,6 +48,16 @@ Deliverables:
 - Plan-review provenance that records the review's stated revision, actual
   reconciliation commit and workspace inventory, current/stale/mixed
   classification, reproduced findings, and version disposition.
+- A versioned readiness gate that invokes the networked freshness check,
+  resolves the reviewed Git object and verifies the candidate binding.
+  Regenerate the SBOM from the locked candidate and compare normalized
+  package identities, versions, licenses, sources and dependency relationships
+  with the committed SBOM. Limit normalization to documented volatile metadata
+  and ordering. The release workflow checks the committed copy before any write.
+- A closed-package record binding the admission base, closing candidate,
+  reviewed tree, toolchain and authenticated evidence. Specify the
+  [active and historical checks](../IMPLEMENTATION_WORK_PACKAGES.md) and
+  enforce a passing prerequisite release before successor admission.
 
 Verification: run all gates and core target checks; prove Cargo metadata has
 only workspace paths and both publication and incomplete readiness are denied.
@@ -64,6 +79,14 @@ reproduced against the actual reconciliation tree. Closure mutations adding or
 removing a crate, exact path, path glob, test, verification owner, or changing
 the package generation must fail; package-only and row-only orphans must fail.
 
+In an isolated two-release fixture, close a representative `0.2.0`, then open
+`0.3.0` and change a source, runner and toolchain. Both releases must verify
+against their own commits. Reject a substituted closing commit, a modified
+historical artifact, and a successor opened with pending predecessor evidence.
+Exercise the normal release entry point with stale pins, unavailable freshness
+data, a PASS report for another candidate and a changed SBOM relationship.
+Each must block release for the expected reason.
+
 Exit criteria: baseline claims match evidence, the formula
 `424 + 1 = 425` is machine-derived, and no release gate is bypassed.
 `v0.1.0 implementation stop reached. Run pentest for this exact commit.`
@@ -72,7 +95,9 @@ Exit criteria: baseline claims match evidence, the formula
 
 Status: planned.
 
-Setup: use the admitted `0.2.0` work package as the only next product boundary.
+Setup: verify the tagged `0.1.0` baseline, its candidate-bound pentest PASS
+and passing readiness result. Missing or stale evidence keeps this package
+planned. Use the reviewed `0.2.0` work package as the next product boundary.
 Before changing status to implementing, freeze its existing admission-base
 commit, exact PackageExact prerequisites and path allowlist; replace planned
 test intentions with source-owned executable registrations. Then freeze
@@ -124,7 +149,8 @@ scoped pentest, and the next package remains unopened until findings close.
 
 Status: planned.
 
-Setup: define byte, item, depth, allocation, and total-work limits plus atomic
+Setup: verify the frozen `0.2.0` closure and passing release evidence before
+opening this package. Define byte, item, depth, allocation, and total-work limits plus atomic
 failure behavior for every fixed-capacity mutation.
 
 Goal: make cumulative hostile-input exhaustion impossible before parsers grow.

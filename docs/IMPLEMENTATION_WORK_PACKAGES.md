@@ -80,6 +80,16 @@ implementation gate.
 Conceptual cohesion and excluded-neighbor absence remain explicit review
 questions; the checker does not pretend text proves them.
 
+Reopened `0.1.0` must distinguish the active implementation from a closed
+release when evaluating these rules. For active work, check the candidate
+diff from its frozen ancestor and run its registered tests. At closure,
+authenticate the admission base, closing candidate, exact package and closure
+row, test inventories, toolchain and evidence digests in the release record.
+For a historical package, verify the diff between those two commits and
+resolve source, runner and toolchain from the closing candidate. Resolve the
+pentest and test artifacts from its signed attestation or verified evidence
+child. The successor's HEAD and toolchain belong to the successor's checks.
+
 For the current `0.2.0` handoff, the state transitions are deliberately
 separate:
 
@@ -89,7 +99,8 @@ separate:
    ID/time/error/facade positive, negative, boundary, compile-fail,
    property/fuzz, redaction and dependency-direction intentions plus the unset
    admission-base sentinel; it authorizes no code claim.
-2. Entry to `implementing` freezes an existing base commit, keeps the package's
+2. Entry to `implementing` verifies the `0.1.0` tag and its candidate-bound
+   PASS and readiness evidence, freezes an existing base commit, keeps the package's
    one-unit/path/prerequisite boundary, registers exact source owners and the
    exact `scripts/run_0_2_0_tests.sh` runner, and changes the Phase A and
    package statuses together.
@@ -97,9 +108,10 @@ separate:
    negative, boundary, compile-fail, fuzz/property, and redaction coverage,
    with immutable test-evidence rows and artifacts below
    `security/test-evidence/0.2.0/` for the exact candidate.
-4. `awaiting pentest` and `ready to tag` remain unavailable until the exact
-   implementation commit has its scoped security assessment and every finding
-   is resolved or explicitly blocking.
+4. At `awaiting pentest`, freeze the implementation candidate for assessment.
+   Move to `ready to tag` only after its scoped pentest passes, blocking
+   findings close and the readiness gate verifies the candidate. Verify the
+   resulting tagged closure again when admitting the next package.
 
 The closure requires only the exact workspace version/lock/toolchain,
 README, SBOM, `scripts/release_0_2_gate.sh`, release-note and

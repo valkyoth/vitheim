@@ -62,6 +62,12 @@ Exit criteria: a backend supports an operation atomically or refuses it. `v0.386
 
 ## `0.387.0` — Storage Migration And Import Freeze Decision
 Status: planned.
+For the default profile record both PostgreSQL-to-SQLite and SQLite-to-PostgreSQL
+authoritative conversions as refused. Exercise each request and verify refusal
+before staging or writing destination state. List compatible PostgreSQL recovery
+pairs separately, with adapter evidence for the freeze and final restore drills
+at `0.410.0–0.412.0`. Classify `0.362.0–0.363.0` business-record transfers
+under their application-command and field-policy scope.
 Setup: review schema migration, cross-backend import, staging, owner preparation, activation, rollback, quarantine, and cleanup evidence.
 Goal: freeze exact supported upgrade and backend-conversion paths.
 Deliverables: source/destination matrix, version floors, operation limits, runbooks, rollback/refusal states, and evidence requirements.

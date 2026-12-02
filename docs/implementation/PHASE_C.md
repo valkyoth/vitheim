@@ -8,10 +8,13 @@ separately selected bounded single-node/local profile; MySQL, MongoDB, and
 SurrealDB are experimental unless `0.372.0` promotes an evidenced profile.
 The selected core production path implements PostgreSQL first and treats
 SQLite as a separately bounded local/single-node profile. Online arbitrary-
-backend migration is Unsupported by default; v1 portability requires
-project-owned semantic ports, the reference oracle, canonical fixtures, and
-staged export/import only. Experimental adapters cannot delay the persistent
-authenticated incident proof or the selected PostgreSQL profile.
+backend migration is Unsupported by default. For authoritative data, the
+default recovery pair is PostgreSQL backup to a fresh PostgreSQL destination
+on a compatible version, under the custody and restore checks of
+`0.410.0–0.412.0`. SQLite retains its bounded local profile. Store conversion
+in either direction between SQLite and PostgreSQL stays deferred with
+`0.72.0` and `0.75.0–0.86.0`. `0.362.0–0.363.0` own staging and export of
+authorized business records. `0.387.0` records each pair's support or refusal.
 Migration job progress, import staging, activation, integrity, evidence
 custody, capacity, external witness and corruption recovery remain distinct
 authorities. This cumulative phase ledger does not authorize one combined
@@ -3267,6 +3270,7 @@ Exit criteria: interrupted migrations cannot leave unclassified partial state.
 ## `0.72.0` — Cross-Backend Manifest And Preflight
 
 Status: planned.
+Selection: deferred for default v1 along with the conversion stages below.
 Scope note: this retained family ledger is decomposed by
 [Implementation Scope Audit](../IMPLEMENTATION_SCOPE_AUDIT.md). `0.72.0`
 freezes the canonical manifest and preflight verifier only; export/import,

@@ -62,28 +62,22 @@ than creating an allowlist or improvised implementation. `0.398.0` blocks a
 Hosted `1.0.0` production claim unless every mandatory baseline capability has
 exact Supported evidence.
 
-The current execution frontier is `0.2.0`. Reopened `0.1.0` owns the completed
-planning and admission controls; it does not imply that later capabilities are
-implemented. `0.2.0` moves from planned to implementing only after its admitted
-package freezes the base commit, exact paths and prerequisites, source owners,
-and executable test registrations. Implemented status additionally requires
-digest-bound passing evidence, followed by an exact-commit pentest before a
-later stop is admitted. Confirmation reviews do not add versions: a new minor
-requires implementation evidence of a genuinely separate shippable authority,
-prerequisite, migration, rollback/refusal, or security-assessment boundary.
-Reopened `0.1.0` also requires each plan review to bind the actual current
-commit and workspace inventory; findings asserted against a stale snapshot
-must reproduce before they can change any release handoff or support claim.
-Its generation-2 work-package closure gate requires exact normalized package
-generation, crate, path, test, verification and authority agreement and a
-one-to-one package/closure-row relation. This prevents both silent scope
-omission and silent scope expansion without inventing a new product version.
-The final planning-closure confirmation at `8adf4ed` found no residual gap:
-`0.1.0` keeps governance ownership, `0.2.0` stays the sole planned
-implementation frontier, and `0.3.0` remains closed. Confirmation does not
-advance evidence state; the next authorized transition is the already-defined
-atomic `0.2.0` admission handoff, followed by implementation evidence and its
-own exact-commit pentest.
+### Work order for the reopened baseline
+
+1. Start `0.1.0` with the toolchain refresh. Resolve current stable Rust,
+   verification tools and CI action pins from official sources, update the
+   reviewed pins together, and run host and portable-target checks.
+2. Finish the candidate, SBOM, freshness and historical-evidence checks in
+   [Phase A](implementation/PHASE_A.md). Exercise two successive releases in
+   fixtures before using the checks on the baseline. Retain the independent
+   work-package scope contract and review-input provenance requirements.
+3. Freeze the `0.1.0` candidate, run its exact-commit pentest, remediate and
+   retest any changed candidate, record PASS, and run the versioned readiness
+   gate before tagging. The baseline report currently records `NOT RUN`.
+4. Admit `0.2.0` from the closed baseline. Verify its prerequisite evidence,
+   freeze its base, paths, source owners and executable registrations, and
+   change Phase A and package status together. Admit `0.3.0` only after
+   `0.2.0` completes the same release sequence.
 
 ## Scope Sizing And Focused Minor Releases
 
@@ -253,9 +247,11 @@ Phase exit: corrupt streams are detected and projections rebuild from authority.
 Setup: approve each hosted boundary at its first consuming milestone; no wire
 protocol is exposed to domain code. Goal: identical semantic behavior across
 documented backends.
-Phase exit: export/import and the conformance suite preserve tenant and event
-integrity. Under the current no-third-party policy, unavailable safe backend
-implementations remain blocked rather than being implemented casually.
+Phase exit: selected adapters preserve tenant and event integrity. Default v1
+recovers a PostgreSQL backup to a fresh compatible PostgreSQL instance.
+Cross-backend conversion belongs to the deferred `0.72.0`, `0.75.0–0.86.0`
+profile. `0.387.0` freezes the pair matrix. A backend requires an evidenced
+implementation under the repository's zero-third-party policy.
 
 | Version | Goal and deliverable | Release-specific verification / pentest target |
 | --- | --- | --- |
@@ -1238,7 +1234,7 @@ Phase exit: administrators and external portal users pass full boundary review.
 | `0.363.0` | Export policy snapshots and manifests | Authorization drift, hidden fields, truncation, delivery/retention lifecycle |
 | `0.364.0` | External API contribution extension, selected-domain backfill, and prospective gate | Dangling/colliding route/resource, copied schema, generation mismatch, false defer |
 | `0.365.0` | Transfer/configuration contribution extension, selected-domain backfill, and prospective gate | Dangling/colliding codec, copied semantics, secret reference error, false defer |
-| `0.366.0` | External API/SDK assembly, freeze, compatibility, and contribution certification | Mass assignment, cursor/consistency mismatch, SDK drift, unresolved defer, late implementation |
+| `0.366.0` | Certify the selected external API and its compatibility. Default exit is API-only | Verify authorized fields, cursors and discovery. Check SDK drift or subscription delivery only for their selected profiles. Reject unsupported claims and artifacts |
 | `0.367.0` | Transfer/configuration composition, round-trip, activation, and contribution certification | Secret export, generic fallback, partial activation, unresolved defer, late implementation |
 | `0.368.0` | Accessibility, localization, mobile layouts | Localization injection and client-state leakage |
 | `0.369.0` | Contribution-kind-driven full-suite differential suite jointly sourced from requirements, manifests, and authorization | Kind missing registry/lifecycle/certification/test dimensions, missing differential, stale generation, false defer/support, future-surface omission |
@@ -1306,6 +1302,12 @@ Status: planned; not reached by schedule alone
 
 Release Vitheim only when the complete claimed product and operational profile
 are independently evidenced as production-ready.
+
+At `0.424.0` reconcile every earlier selected stop required by the production
+claim, including independent product surfaces, with its passing evidence.
+At `1.0.0` verify the closed candidate assessment, rerun the comparison on
+the unchanged RC and add its final pentest result. The
+[selected-profile rules](SELECTED_PROFILE_MANIFEST.md) define the coverage test.
 
 ### Deliverables
 

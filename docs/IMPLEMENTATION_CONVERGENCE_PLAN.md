@@ -56,7 +56,7 @@ and which planning-only or optional profiles may remain unimplemented.
 | G-10 unclear first topology/TCB/UI stack | Increment 0 freezes the first single-node process/TCB boundaries and the exact HTTP/TLS/identity/UI technology disposition. HA remains a later extension of an operated profile. |
 | G-11 broad product boundary | The v1 capability contract and explicit non-goals below govern API, UI, installer, documentation, and connector claims. |
 | G-12 placeholder foundation types | Existing `0.2.0` and `0.3.0` are hard gates before envelopes, durable schemas, or tenant-bearing authority code. |
-| G-13 selected closure remained prose | Make `SelectedProfileManifestV1` an exact 425-row machine-checked artifact owned by reopened `0.1.0`; use zero-or-more capability edges, graph-wide cycle/selection validation, claim-specific closures and work-package exact refinement rather than calling a previous-mandatory serial chain a transitive dependency graph. Generation 2 is the current non-weakening successor. |
+| G-13 selected closure remained prose | Reopened `0.1.0` owns the 425-row `SelectedProfileManifestV1`. Generation 2 introduced non-weakening refinement. Generation 3 adds the session-store and API certification dependencies. Production coverage includes every selected claim member and its prerequisites. |
 | G-14 small-pass/model admission remained prose | Add `ImplementationWorkPackageV1`, the concrete `0.2.0` package, a reviewed minimum critical-model set, `ExecutableModelBindingV1`, and project-owned validation before implementation begins. Every entering package decides criticality with rationale; a list is never called complete merely because its existing rows have bindings. |
 | G-15 PostgreSQL/SQLite order contradicted the selected profile | Assign PostgreSQL to `0.57.0` and bounded SQLite to `0.58.0`; keep PostgreSQL mandatory and SQLite separately selected. |
 | G-16 mandatory retirement certification consumed refused implementations | Keep the advanced `0.100.0–0.101.0` and `0.156.0–0.210.0` program Unsupported. Redefine default `0.414.0` as refusal, installed/disabled-state, retained-history, tenant-deletion/plugin-uninstall separation and no-exposed-retirement-path certification. A future selected successor owns destructive retirement certification. |
@@ -73,11 +73,11 @@ and which planning-only or optional profiles may remain unimplemented.
 
 ## Current Execution Handoff
 
-The planning-control baseline remains owned by reopened `0.1.0`; passing those
-checks proves roadmap integrity, not future product implementation. The sole
-next admitted product package is `0.2.0`. It remains `planned` until one entry
-commit freezes its admission base, exact path boundary, PackageExact
-prerequisites, source-symbol owners, and registered executable test IDs.
+Reopened `0.1.0` is the current implementation stop. Refresh the toolchain
+first, finish the release gates, and verify the exact candidate's pentest,
+readiness result and tag. Its closure unlocks the planned `0.2.0` package.
+The entry commit then freezes its admission base, exact path boundary,
+PackageExact prerequisites, source-symbol owners, and executable test IDs.
 
 The `0.2.0` implementation then stays inside the single coherent
 foundation-primitives boundary formed by `crates/vitheim-id`,
@@ -99,14 +99,10 @@ feasibility/no-go decision, while `0.398.0` still owns final selected Hosted
 profile revalidation. Neither decision may be pulled into `0.2.0`, assumed by
 earlier code, or bypassed because planning checks pass.
 
-The final closure confirmation against `8adf4ed` found no remaining planning
-gap. Its version disposition is explicit: reopened `0.1.0` continues to own
-the admission controls, `0.2.0` remains one unsplit foundation-primitives
-version in `planned`, and no later package opens. The next change in product
-state is the existing `0.2.0` entry transaction: freeze its real base commit,
-register the exact source owners and executable tests, and change the package
-and Phase A statuses together. This confirmation is not implementation,
-pentest, release, or Supported evidence.
+The review at `8adf4ed` confirmed the scope of the foundation-primitives
+package. The subsequent release-plan review at `4c7ae96` identified missing
+predecessor and historical-evidence checks. Phase A assigns both to the
+baseline and specifies a two-release acceptance fixture.
 
 ## Selected Production-v1 Capability Contract
 
@@ -368,9 +364,11 @@ disabled. Dynamic built-in-domain retirement/reinstall and its advanced
 mandatory lifecycle. Plugin uninstall removes an installation but does not
 claim domain/data retirement.
 
-For the default v1 storage profile, migration means versioned in-place
-PostgreSQL schema/data upgrade plus staged canonical export/import. Online
-arbitrary-backend migration remains Unsupported.
+For default v1, the authoritative recovery path is a PostgreSQL backup to a
+fresh PostgreSQL instance on a compatible version. Existing in-place upgrade
+requirements also apply. Business records can travel through policy-scoped
+export and reviewed import commands. PostgreSQL/SQLite store conversion is
+deferred. `0.387.0` freezes the supported pairs and their refusal behavior.
 
 ## Cross-Cutting Acceptance Rules
 

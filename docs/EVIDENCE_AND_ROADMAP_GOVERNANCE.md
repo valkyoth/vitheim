@@ -100,7 +100,7 @@ authority-review coverage and checker expectations must be generated or
 verified from the same manifest. A count mismatch is a release blocker.
 
 The exact production selection is
-[`SelectedProfileManifestV1`](SELECTED_PROFILE_MANIFEST.md) generation 2,
+[`SelectedProfileManifestV1`](SELECTED_PROFILE_MANIFEST.md) generation 3,
 materialized as `docs/selected_profile_manifest_v1.txt`. Its 425 rows bind
 selection state, zero-or-more capability dependencies, dependency-review state,
 one-or-more independently operable delivery slices, required claims,

@@ -462,15 +462,20 @@ privilege; incomplete domain contributions fail closed.
 ## `0.366.0` — External API And SDK Contribution Certification
 
 Status: planned.
-Setup: consume the API extension/backfill from `0.364.0`, authoritative API v1
-schemas, existing application services, current generations, deferrals,
-subscription contracts, and support state.
-Goal: assemble and freeze the supported API/SDK without implementing mappings here.
-Deliverables: composed OpenAPI/schema set, private SDK generation, compatibility
-matrix, subscription conformance, completeness differential, and report.
+Setup: consume the API extension/backfill from `0.364.0`, the `0.360.0`
+API v1 schemas, existing application services, current generations and
+deferrals. Resolve SDK and subscription inputs from the selected profile.
+Goal: certify the API v1 surface and the optional profiles selected for this candidate.
+Deliverables: composed OpenAPI/schema set, compatibility matrix, completeness
+differential and report. The default exit is API-only. Verify discovery, docs
+and artifact inventories agree that the SDK and subscriptions are deferred.
+Run SDK generation and drift checks only with selected, evidenced `0.361.0`
+or its successor. Run delivery and revocation tests only with evidenced
+`0.226.0–0.227.0` or their selected successors.
 Verification: route/resource collision, dangling command/query/error, mass
 assignment, cursor/consistency mismatch, hidden field, generation downgrade,
-unresolved defer, SDK drift, and late implementation pass.
+an advertised subscription without a delivery profile, an unselected SDK
+artifact, unresolved defer, and late implementation pass.
 Exit criteria: every external mapping resolves to authoritative application and
 API entries; the certifier creates no service, DTO, route, or error mapping.
 `v0.366.0 implementation stop reached. Run pentest for this exact commit.`

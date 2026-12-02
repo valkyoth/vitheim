@@ -139,7 +139,7 @@ function dependencies_for(n, state) {
     if (n >= 156 && n <= 210) return "0.100.0,0.101.0,0.155.0"
     if (n >= 211 && n <= 224) return "0.151.0,0.152.0,0.155.0"
     if (n == 225) {
-        return "0.57.0,0.119.0,0.121.0,0.211.0,0.212.0,0.213.0,0.219.0,0.220.0,0.221.0,0.223.0,0.224.0"
+        return "0.57.0,0.119.0,0.121.0,0.211.0,0.212.0,0.213.0,0.215.0,0.219.0,0.220.0,0.221.0,0.223.0,0.224.0"
     }
     if (n >= 226 && n <= 244) return "0.121.0,0.225.0"
     if (n >= 245 && n <= 262) return "0.225.0,0.242.0"
@@ -160,7 +160,9 @@ function dependencies_for(n, state) {
     if (n == 298) return "0.286.0,0.287.0,0.288.0,0.289.0,0.290.0,0.291.0,0.292.0,0.293.0,0.297.0"
     if (n == 299) return "0.298.0"
     if (n == 300) return "0.299.0"
+    if (n == 366) return "0.225.0,0.242.0,0.298.0,0.360.0,0.364.0"
     if (n >= 301 && n <= 370) return "0.225.0,0.242.0,0.298.0"
+    if (n == 377) return "0.38.0,0.225.0,0.300.0,0.366.0"
     if (n >= 371 && n <= 398) return "0.38.0,0.225.0,0.300.0"
     if (n == 399) return "0.398.0"
     if (n >= 400 && n <= 403) return "0.399.0"
@@ -215,7 +217,7 @@ BEGIN {
     close(owner_file)
     print "schema|SelectedProfileManifestV1"
     print "profile_id|VITHEIM-PRODUCTION-V1"
-    print "generation|2"
+    print "generation|3"
     print "default_evidence_state|Specified"
     print "stop_id|selection|declared_minimum_dependencies|capability_dependencies|dependency_state|increment|delivery_slices|required_for_claims|capability|executable_owner|integration_retest_owners|required_storage_profile|required_identity_profile|required_runtime_profile|successor_after_skip|support_boundary|dependency_class|reason"
 }

@@ -693,7 +693,8 @@ active-generation-successor/cancellation-recovery/fresh-parent-activation/
 current-authority cases.
 As the final conformance scenario, consume the already implemented `0.57.0`
 PostgreSQL, `0.119.0` transport/UI, `0.121.0` incident, tenant, subject,
-session/OIDC, RBAC/ABAC, policy-lifecycle, redaction, audit, outbox, projection,
+the `0.213.0` OIDC integration and `0.215.0` distributed session store,
+RBAC/ABAC, policy-lifecycle, redaction, audit, outbox, projection,
 backup/restore, and upgrade owners to run the first production-authenticated
 incident proof. The certifier adds no route, handler, aggregate transition,
 schema, adapter, or policy behavior; any missing behavior fails this stop and

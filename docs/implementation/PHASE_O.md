@@ -2825,6 +2825,11 @@ Exit criteria: all critical/high findings are fixed and retested.
 `v0.420.0 implementation stop reached. Run pentest for this exact commit.`
 
 ## `0.424.0` — Final Production-Readiness Candidate
+Build the expected list from all earlier selected rows carrying the production
+claim and their prerequisites. Compare it with the candidate evidence by stop,
+profile and digest. Exercise a missing independent dashboard record, duplicate
+evidence and a wrong-candidate report. Attach this stop's result at its own
+pentest exit and pass the reconciled inventory to `1.0.0`.
 Status: planned. Setup: candidate from remediated freeze; exact install/upgrade/
 restore/rollback/failover artifacts and evidence, selected trusted-executor
 deployment and provider execution profiles, active rollout generation/

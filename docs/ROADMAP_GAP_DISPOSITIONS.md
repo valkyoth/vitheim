@@ -6,6 +6,22 @@ This record explains how the reviewed gap analysis strengthened the existing
 roadmap. It is not a substitute for the version handoffs and does not copy the
 analysis wholesale.
 
+## Release-plan review of 2026-12-02
+
+The review used the clean tracked tree at
+`4c7ae96ecf3461309eea979ca56034be35ed2200`. It confirmed 425 version
+handoffs with their exact pentest markers. The baseline report still read
+`NOT RUN`. The current [release work order](RELEASE_PLAN.md#work-order-for-the-reopened-baseline)
+supersedes the July recommendation to enter `0.2.0` next.
+
+| Version | Disposition |
+| --- | --- |
+| `0.1.0 → 0.2.0` | Refresh pins first. Close the baseline with candidate-bound PASS, normalized SBOM comparison, live tool freshness, readiness and tag evidence. Correct the draft release count. |
+| `0.1.0` governance, exercised through `0.3.0` | Freeze the closing candidate and verify historical source, runner and toolchain against it. Include a successful two-release fixture and rejection cases. |
+| `0.225.0`, `0.424.0`, `1.0.0` | Add the session-store prerequisite. At the reviewed revision only 84 of 263 selected rows were reachable from the final stop. Derive qualification coverage from all selected claim members plus their prerequisites and verify the evidence for each. |
+| `0.72.0`, `0.75.0–0.86.0`, `0.387.0` | Keep store conversion deferred. Freeze PostgreSQL recovery and application-level transfer as distinct supported paths subject to their own evidence. |
+| `0.361.0`, `0.366.0`, `0.377.0` | Certify the selected API. Require separate selection and evidence for any SDK or subscription claim, then decide publication. |
+
 ## Consolidated Reviews Through 2026-07-31
 
 Each consolidated working analysis was reviewed in full and removed after
@@ -72,7 +88,7 @@ foundation-primitives package remains the sole next implementation frontier.
 | G03 | Phase C accumulates several independently authoritative storage protocols. | Implement PostgreSQL first for the production core and SQLite as a bounded separate profile. Extract distinct migration, import, activation, integrity, custody, quota, witness, corruption and retirement owners; coordinators may compose immutable receipts but may not copy their authority. |
 | G04 | Dynamic built-in-domain retirement became a program inside the program. | Keep `0.156.0–0.210.0` as the advanced protocol specification but mark it unselected for the default `1.0.0` profile. Built-ins may be installed and disabled; tenant deletion and plugin uninstall remain separate lifecycles. A future selection must implement the protocol by its authority packages, not as one component. |
 | G05 | The first authenticated persistent product slice arrived too late, but the identity owners numerically follow the early UI/domain stops. | Preserve version ownership instead of pretending later authentication already exists: `0.119.0–0.121.0` form a PostgreSQL-backed transport/domain test slice with deterministic static identity facts and an undeployable fake profile. After the real tenant/session/OIDC/RBAC/ABAC/policy owners exist, `0.225.0` certifies the first production-authenticated incident path without implementing missing behavior or retroactively promoting the early slice. |
-| G06 | Five apparently equal storage engines and arbitrary online migration overstate the required product. | PostgreSQL is the production baseline; SQLite is bounded local/single-node. MySQL, MongoDB and SurrealDB remain experimental or future profile decisions. `1.0.0` requires staged export/import and governed cutover for selected profiles, not universal online cross-backend migration. |
+| G06 | Five apparently equal storage engines and arbitrary online migration overstate the required product. | PostgreSQL is the production baseline and SQLite is bounded local/single-node. The December review above specifies the recovery pair and the separate business-data transfer scope. |
 | G07 | Fundamental stack decisions were scheduled after dependent design work. | Expand `0.38.0` into bounded feasibility spikes and an exact topology/TCB decision for storage, transport/TLS, identity, cryptography, MIME, Wasm, UI, KMS and observability. No API/schema/runtime consumer may claim support before its prerequisite decision. |
 | G08 | Prose-only concurrency protocols were too difficult to validate. | Retain `0.44.0` executable finite models, generated traces, deterministic fault schedules, shrinking and replay, and `0.56.0` adapter correspondence. Every later critical state machine registers its model/conformance owner at introduction. |
 | G09 | “Bounded” often lacked a numeric production envelope. | Require a versioned `MinimumProfileWorkloadEnvelopeV1` with tenant, aggregate, concurrency, payload, attachment, queue, retry, graph, search, retention, backup, restore, upgrade and recovery dimensions. Admission, load/fault tests, SLOs and `1.0.0` evidence bind the same exact profile. |

@@ -6,6 +6,16 @@ All notable Vitheim changes are documented here. The format follows
 
 ## Unreleased
 
+### Changed
+
+- Revised the release order to refresh tools and close reopened `0.1.0`
+  before `0.2.0` admission. Phase A now specifies candidate-bound readiness,
+  historical evidence checks and a two-release acceptance fixture.
+- Advanced the selected profile to generation 3 with explicit session and
+  API certification prerequisites. Defined production evidence coverage for
+  independent features, the PostgreSQL recovery scope, and the API-only exit
+  when the SDK and subscriptions are deferred.
+
 ### Added
 
 - Added a generated, 425-row `SelectedProfileManifestV1` that makes the

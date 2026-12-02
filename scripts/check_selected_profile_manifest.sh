@@ -93,7 +93,7 @@ NR == 2 {
     next
 }
 NR == 3 {
-    if ($0 != "generation|2") fail("wrong generation")
+    if ($0 != "generation|3") fail("wrong generation")
     next
 }
 NR == 4 {
@@ -302,6 +302,14 @@ END {
     }
     if (state_of["0.58.0"] != "OptionalSelected") {
         fail("SQLite bounded stop must be optional-selected")
+    }
+    if (!list_has(declared_dependencies_of["0.225.0"], "0.215.0")) {
+        fail("authenticated incident proof lacks the session-store minimum")
+    }
+    if (!list_has(declared_dependencies_of["0.366.0"], "0.360.0") ||
+        !list_has(declared_dependencies_of["0.366.0"], "0.364.0") ||
+        !list_has(declared_dependencies_of["0.377.0"], "0.366.0")) {
+        fail("API certification and publication decision lack their minimum inputs")
     }
     production_dependencies = "0.58.0,0.267.0,0.277.0,0.284.0,0.424.0"
     if (dependencies_of["1.0.0"] != production_dependencies ||

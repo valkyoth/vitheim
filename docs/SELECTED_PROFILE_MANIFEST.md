@@ -3,15 +3,16 @@
 Status: normative implementation-selection and closure policy
 
 `docs/selected_profile_manifest_v1.txt` is the canonical
-`SelectedProfileManifestV1` for `VITHEIM-PRODUCTION-V1` generation 2. It turns
+`SelectedProfileManifestV1` for `VITHEIM-PRODUCTION-V1` generation 3. It turns
 the 425-stop planning superset into a machine-checked production selection and
 versioned capability-dependency graph before foundation implementation
 proceeds.
 
-Generation 2 succeeds the generation-1 selected graph without changing any
-stop's selection or product scope. It adds independently retained minimum
-edges and non-weakening refinement/order enforcement. Generation 1 remains
-historical evidence and cannot be used for new implementation admission.
+Generation 2 introduced independently retained minimum edges. Generation 3
+adds the session-store prerequisite for `0.225.0`, the API and backfill
+owners for `0.366.0`, and the certification input for `0.377.0`.
+All 425 rows keep their selection. Historical candidates bind the manifest
+generation reviewed with their release.
 
 Every exact stop has one row containing:
 
@@ -65,6 +66,21 @@ truth. `required_for_claims` defines their exact closure:
   and correlation paths; and
 - search and knowledge rows `0.286.0–0.300.0` are shared by both rather than
   being assigned only to security operations.
+
+For qualification, derive the expected evidence set from **every selected row
+whose `required_for_claims` includes the claim**, then include its transitive
+prerequisites. A traversal starting only at `1.0.0` misses independent
+features such as dashboard layouts. Match evidence by stop ID, profile,
+candidate and digest. Reject missing rows, duplicates, stale bindings and
+evidence credited to a deferred profile. As a regression case, omit the
+mandatory `0.351.0` dashboard record while supplying every dependency of the
+final stop. Qualification must fail and identify the missing stop.
+
+`0.424.0` reconciles all earlier selected rows and submits its own report
+for its exact-commit pentest. `1.0.0` consumes the closed `0.424.0` result,
+repeats the reconciliation for the frozen RC and closes the final row with
+its own passing evidence. Each checkpoint records the row it is evaluating
+so it can distinguish a pending self-assessment from a missing predecessor.
 
 The combined production-v1 claim requires both slices plus all
 `production-common` rows. A checkpoint may produce operational feedback but

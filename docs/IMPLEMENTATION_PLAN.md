@@ -36,6 +36,10 @@ applicable executable-model binding.
 
 ## Universal Setup
 
+The first work is the toolchain refresh and closure of reopened `0.1.0`.
+Use the [baseline work order](RELEASE_PLAN.md#work-order-for-the-reopened-baseline)
+before admitting the planned `0.2.0` package.
+
 Every version begins from a clean `main` after the previous version's permanent
 pentest report and tag. Before code changes, update the latest stable Rust and
 verification tools, review current official specifications and practices,
