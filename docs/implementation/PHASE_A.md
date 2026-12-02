@@ -6,16 +6,15 @@ domain crates.
 
 ## `0.1.0` — Repository And Security Baseline
 
-Status: implementation reopened; the foundation SAST is recorded, but the
-full baseline release assessment has not passed.
+Status: implementation reopened; the maintainer accepted the foundation
+SAST as the pentest for this version. See the [baseline report](../../security/pentest/v0.1.0.md).
 
 Progress (2026-12-02): the tooling refresh moved the workspace to Rust
 1.100.1. All nine CI target triples compiled locally. The baseline now has
 weekly and release-time freshness checks and compares the committed SPDX
 document with fresh workspace metadata. The gate now binds the pentest report
 to its reviewed parent and the tag to green GitHub push CI on the report
-commit. The actual baseline pentest and historical work-package closure
-verification remain open.
+commit. Historical work-package closure verification remains open.
 
 Setup: refresh the Rust and tooling baseline first under the
 [toolchain policy](../TOOLCHAIN_POLICY.md). Check the official stable channel,

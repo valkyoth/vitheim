@@ -69,4 +69,5 @@ None. All APIs are pre-production.
 ## Known Limitations
 
 - No hosted runtime, persistence, API, workflow, or application capability.
-- The pentest report is not yet complete; release is blocked until it passes.
+- The maintainer accepted the foundation SAST for this version. It does not
+  certify future product features or replace the final local and GitHub CI checks.
